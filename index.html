@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop Maintenance • Repair Estimation & Cost Hub</title>
+  <style id="dynamic-print-page-style">
+    @page { size: A4 portrait; margin: 10mm; }
+  </style>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --input: #060911;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .container { max-width: 1320px; margin: 0 auto; padding: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+    .flex-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-machine-preset { display: grid; grid-template-columns: 1fr 1.45fr; gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    @media (max-width: 860px) { .grid-machine-preset { grid-template-columns: 1fr; } }
+
+    h1 { margin: 0; font-size: 19px; font-weight: 700; color: #fff; }
+    h2 { margin: 0 0 4px 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--amber); }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%;
+      background: var(--input);
+      border: 1px solid #374151;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--amber); }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-emerald { background: #059669; color: #fff; }
+    .btn-sky { background: #0284c7; color: #fff; }
+    .btn-dark { background: #1f2937; color: #e5e7eb; border-color: #374151; }
+    .btn-rose { background: #4c0519; color: #fda4af; border-color: #881337; }
+
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; background: var(--card); border: 1px solid var(--border); padding: 8px; border-radius: 14px; margin-bottom: 18px; }
+    .nav-tab { padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; border: none; background: transparent; color: var(--muted); }
+    .nav-tab.active { background: var(--amber); color: #090d16; }
+
+    .saved-file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #060911;
+      border: 1px solid #065f46;
+      color: #a7f3d0;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .saved-file-chip button {
+      background: transparent;
+      border: none;
+      color: #fda4af;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0 2px;
+      font-size: 12px;
+    }
+    .saved-file-chip button:hover { color: #f43f5e; }
+
+    .custom-col-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-mini-btn {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .pill-mini-btn:hover { background: #38bdf8; color: #090d16; }
+    .pill-mini-btn.del:hover { background: #e11d48; color: #fff; }
+
+    .checklist-box {
+      max-height: 210px;
+      overflow-y: auto;
+      background: #060911;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .cat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: left; cursor: pointer; color: var(--text); }
+    .cat-card.active { border-color: var(--amber); background: rgba(245, 158, 11, 0.14); }
+    .cat-card .c-val { font-size: 17px; font-weight: 700; margin-top: 4px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: #060911; color: var(--muted); text-transform: uppercase; font-size: 11px; padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    td { padding: 8px 10px; border-bottom: 1px solid #1f2937; vertical-align: middle; }
+    .text-right { text-align: right; }
+    .text-amber { color: var(--amber); font-weight: 700; }
+    .text-emerald { color: var(--emerald); font-weight: 700; }
+    .text-sky { color: var(--sky); font-weight: 700; }
+
+    .price-cell-wrap { display: flex; align-items: center; gap: 5px; }
+    .save-price-btn {
+      background: #065f46;
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .save-price-btn:hover { background: #10b981; color: #090d16; }
+
+    .pdf-preview-wrapper {
+      background: #e5e7eb;
+      padding: 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+    .pdf-paper-sheet {
+      background: #fff;
+      color: #000;
+      margin: 0 auto;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .p-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .p-table td, .p-table th { border: 1px solid #000; color: #000; background: #fff; word-wrap: break-word; }
+    .p-title { font-weight: 700; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .p-hdr { font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .p-chk { font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #059669; color: #fff; padding: 11px 16px; border-radius: 10px; font-weight: 600; font-size: 13px; z-index: 9999; }
+    .hidden { display: none !important; }
+
+    #official-print-area { display: none; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      #app-ui { display: none !important; }
+      #official-print-area { display: block !important; width: 100%; font-family: Arial, Helvetica, sans-serif; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div id="official-print-area"></div>
+
+  <div id="app-ui" class="container">
+    <div class="card">
+      <div class="flex-between">
+        <div>
+          <h1>Workshop Maintenance • Repair Estimation & Cost Hub</h1>
+          <div id="storage-status" class="sub">Loading saved workshop database...</div>
+        </div>
+        <div class="flex-wrap">
+          <label class="btn btn-amber" style="margin:0; cursor:pointer;">
+            + Upload Excel Sheets / Trackers
+            <input id="excel-upload-input" type="file" multiple accept=".xlsx,.xls" class="hidden" />
+          </label>
+          <button id="btn-export-json" type="button" class="btn btn-dark">Export Backup (.json)</button>
+          <label class="btn btn-dark" style="margin:0; cursor:pointer;">
+            Restore Backup
+            <input id="json-import-input" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="btn-clear-all" type="button" class="btn btn-rose">Remove All Sheets</button>
+        </div>
+      </div>
+
+      <div id="saved-files-bar" class="hidden" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);">
+        <div class="sub" style="margin-bottom: 6px; color: #10b981; font-weight: 600;">
+          Stored Excel Files (Kept automatically across reloads):
+        </div>
+        <div id="saved-files-list" class="flex-wrap"></div>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button id="tab-estimator" type="button" class="nav-tab active">1. Machine Dropdown, Presets & End Order Sheet PDF</button>
+      <button id="tab-consolidation" type="button" class="nav-tab">2. Master Excel Cost Consolidation & Audit</button>
+    </div>
+
+    <!-- VIEW 1 -->
+    <div id="view-estimator">
+      <div class="card grid-machine-preset">
+        <div>
+          <h2>1. Machine Name Drop Down</h2>
+          <label for="machine-select">Select Machine Name Only (Right Preset Dropdown Follows Selection)</label>
+          <select id="machine-select" style="font-weight:700; border-color:var(--amber);"></select>
+
+          <div id="new-machine-box" class="flex-wrap hidden" style="margin-top:8px; padding:8px; background:#060911; border:1px solid #f59e0b; border-radius:8px;">
+            <input id="new-machine-name" type="text" placeholder="Enter Machine Name (e.g. BG30, HBR610)..." style="flex:1; min-width:140px;" />
+            <button id="btn-confirm-add-machine" type="button" class="btn btn-amber">Add</button>
+            <button id="btn-cancel-add-machine" type="button" class="btn btn-dark">Cancel</button>
+          </div>
+
+          <div class="flex-wrap" style="margin-top: 10px;">
+            <button id="btn-toggle-add-machine" type="button" class="btn btn-dark" style="color:#38bdf8;">
+              + Add Machine
+            </button>
+            <button id="btn-delete-machine" type="button" class="btn btn-rose">
+              ✕ Remove Machine
+            </button>
+            <button id="btn-toggle-lib-form" type="button" class="btn btn-dark" style="color:#f59e0b;">
+              + Add Part to <span class="cur-machine-badge">C6</span>
+            </button>
+            <button id="btn-toggle-price-mgr" type="button" class="btn btn-dark" style="color:#10b981;">
+              Edit <span class="cur-machine-badge">C6</span> Parts & Prices
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h2>2. <span class="cur-machine-badge">C6</span> Custom Presets Drop Down</h2>
+          <label for="preset-select">Choose a Preset or Imported Excel Sheet for <strong class="cur-machine-badge" style="color:#f59e0b;">C6</strong> (Auto-Fills Below)</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="preset-select" style="flex:1; border-color:#0284c7;"></select>
+            <button id="btn-apply-selected-preset" type="button" class="btn btn-amber" style="white-space:nowrap;">
+              Apply Preset
+            </button>
+          </div>
+
+          <div class="flex-wrap" style="margin-top: 10px;">
+            <button id="btn-toggle-preset-builder" type="button" class="btn btn-sky">
+              + New <span class="cur-machine-badge">C6</span> Preset
+            </button>
+            <button id="btn-toggle-tab-mapper" type="button" class="btn btn-dark" style="color:#f59e0b;">
+              ⇄ Re-Assign Excel Presets
+            </button>
+            <button id="btn-rename-selected-preset" type="button" class="btn btn-dark">
+              ✎ Rename Preset
+            </button>
+            <button id="btn-delete-selected-preset" type="button" class="btn btn-rose">
+              ✕ Delete Preset
+            </button>
+          </div>
+
+          <div id="rename-preset-box" class="flex-wrap hidden" style="margin-top: 10px; padding: 10px; background: #060911; border: 1px solid #f59e0b; border-radius: 10px;">
+            <input id="edit-preset-code" type="text" placeholder="Preset Name (e.g. C6 P1)" style="width: 170px;" />
+            <input id="edit-preset-title" type="text" placeholder="Preset Description" style="width: 230px;" />
+            <button id="btn-confirm-rename-preset" type="button" class="btn btn-amber">Save Name</button>
+            <button id="btn-cancel-rename-preset" type="button" class="btn btn-dark">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Excel Preset Re-Mapper Panel -->
+      <div id="tab-mapper-card" class="card hidden" style="border-color: rgba(245,158,11,0.5);">
+        <div class="flex-between" style="margin-bottom: 10px;">
+          <div>
+            <h2>Move Imported Excel Presets Between Machines</h2>
+            <div class="sub">Re-assign any imported Excel sheet preset and its parts to the right Machine Name</div>
+          </div>
+          <button id="btn-close-tab-mapper" type="button" class="btn btn-dark" style="padding:4px 10px;">✕ Done</button>
+        </div>
+        <div id="tab-mapper-body"></div>
+      </div>
+
+      <!-- Collapsible Library Pricing Manager Panel -->
+      <div id="price-mgr-card" class="card hidden" style="border-color: rgba(16,185,129,0.5);">
+        <div class="flex-between" style="margin-bottom: 10px;">
+          <div>
+            <h2>Edit Saved <span class="cur-machine-badge">C6</span> Parts, Unit Prices & Suppliers</h2>
+            <div class="sub">Only parts belonging to <strong class="cur-machine-badge">C6</strong> are shown here</div>
+          </div>
+          <button id="btn-close-price-mgr" type="button" class="btn btn-dark" style="padding:4px 10px;">✕ Done</button>
+        </div>
+        <div class="table-wrap" style="max-height: 300px; overflow-y: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Part / Component Name</th>
+                <th style="width: 175px;">Category</th>
+                <th style="width: 130px;">Supplier</th>
+                <th style="width: 100px;">Site/Yard</th>
+                <th class="text-right" style="width: 120px;">Unit Price (SGD)</th>
+                <th style="width: 55px;"></th>
+              </tr>
+            </thead>
+            <tbody id="price-mgr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Collapsible Add New Preset Builder Panel -->
+      <div id="preset-builder-card" class="card hidden" style="border-color: rgba(245,158,11,0.6);">
+        <div class="flex-between" style="margin-bottom: 10px;">
+          <h2>Create New Custom Preset for <span class="cur-machine-badge">C6</span></h2>
+          <button id="btn-close-preset-builder" type="button" class="btn btn-dark" style="padding:4px 10px;">✕ Close</button>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 12px;">
+          <div>
+            <label>Preset Name / Code</label>
+            <input id="new-preset-code" type="text" placeholder="e.g. C6 P4 or Hydraulic Kit" />
+          </div>
+          <div>
+            <label>Preset Subtitle / Description</label>
+            <input id="new-preset-title" type="text" placeholder="e.g. Hydraulic Hose & Seal Kit" />
+          </div>
+          <div>
+            <label>Maintenance Category</label>
+            <select id="new-preset-cat">
+              <option value="Preventive Maintainance">Preventive Maintainance</option>
+              <option value="Corrective Maintainance">Corrective Maintainance</option>
+              <option value="Property Damage">Property Damage</option>
+              <option value="Modification">Modification</option>
+            </select>
+          </div>
+          <div>
+            <label>Default Priority</label>
+            <select id="new-preset-priority">
+              <option value="P1">P1 Urgent</option>
+              <option value="P2" selected>P2 - 7 Days</option>
+              <option value="P3">P3 7-30 Days</option>
+              <option value="P4">P4 30-60 Days</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Select <span class="cur-machine-badge">C6</span> Parts Included in This Preset (or click "Save Current Table Rows Below as This Preset")</label>
+        <div id="preset-parts-checklist" class="checklist-box" style="margin-bottom: 12px;"></div>
+
+        <div class="flex-between">
+          <button id="btn-save-current-rows-as-preset" type="button" class="btn btn-dark" style="color:#38bdf8;">
+            Save Current Table Rows Below as This Preset
+          </button>
+          <button id="btn-create-preset" type="button" class="btn btn-amber">
+            Save New Preset to <span class="cur-machine-badge">C6</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Add New Part to Dropdown Library -->
+      <div id="lib-part-card" class="card hidden" style="border-color: rgba(245,158,11,0.5);">
+        <h2>Add New Part Permanently to <span class="cur-machine-badge">C6</span> Library</h2>
+        <div class="grid-4" style="margin-top: 10px;">
+          <div>
+            <label>Part / Component Name</label>
+            <input id="lib-part-name" type="text" placeholder="e.g. Hydraulic Swivel Seal" />
+          </div>
+          <div>
+            <label>Supplier</label>
+            <input id="lib-part-supplier" type="text" value="YWH" />
+          </div>
+          <div>
+            <label>Site / Yard</label>
+            <select id="lib-part-alloc">
+              <option value="Yard">Yard</option>
+              <option value="Site">Site</option>
+            </select>
+          </div>
+          <div>
+            <label>Maintenance Category</label>
+            <select id="lib-part-cat">
+              <option value="Preventive Maintainance">Preventive Maintainance</option>
+              <option value="Corrective Maintainance">Corrective Maintainance</option>
+              <option value="Property Damage">Property Damage</option>
+              <option value="Modification">Modification</option>
+            </select>
+          </div>
+          <div>
+            <label>Default Qty</label>
+            <input id="lib-part-qty" type="number" min="1" value="1" />
+          </div>
+          <div>
+            <label>Unit Price (SGD)</label>
+            <input id="lib-part-
